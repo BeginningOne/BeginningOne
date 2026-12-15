@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ALAX_W · BeginningOne 的个人主页</title>
+  <title>ALAX_W · BeginningOne 的云上书斋</title>
   <meta name="description" content="我是 ALAX_W，GitHub 上的 BeginningOne。这里有我的 Python 项目、中文多标签分类实验，以及可以动手试的线性回归笔记。">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="assets/portfolio/sun.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/sun.svg" type="image/svg+xml">
   <script>
     try {
-      const mode = localStorage.getItem('beginningone-theme');
+      const mode = localStorage.getItem('beginningone-cloud');
       if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode;
     } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio/site.css">
-  <script defer src="assets/portfolio/site.js"></script>
+  
+  
+
+<link rel="stylesheet" href="assets/dawn.css">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,70 +31,81 @@
 
   <a class="skip" href="#home">跳到正文</a>
   <header class="top">
-    <div class="wrap bar">
-      <a class="brand" href="#home" aria-label="BeginningOne 首页">
-        <img width="45" height="45" src="assets/portfolio/sun.svg" alt="">BeginningOne
-      </a>
-      <nav id="nav" aria-label="主导航">
-        <a href="#home" aria-current="location">首页</a>
-        <a href="#projects">项目</a>
-        <a href="#notes">笔记</a>
-        <a href="#about">关于我</a>
-      </nav>
-      <div class="tools">
-        <button id="mode" aria-label="切换深浅主题" hidden>
-          <svg class="icon night" aria-hidden="true"><use href="#moon"/></svg>
-          <svg class="icon day" aria-hidden="true"><use href="#light"/></svg>
-        </button>
-        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单" hidden>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
-        </button>
-      </div>
+ <div class="bar">
+  <a href="#home" class="brand mini" aria-label="BeginningOne 首页">
+   <svg width="46" height="46" viewBox="0 0 50 50" fill="none" aria-hidden="true"><circle cx="25" cy="24" r="20.5" stroke="currentColor" stroke-width="1.5"/><circle cx="30" cy="17.3" r="6.7" fill="#d7663e"/><path d="M4 30q7-3 13-12 3 3 8 11l6-5 8 8m-31 2q9-2 15-9m-6 11q9-5 17-2m-16 5q6-2 14-2M1 31h12m23 0h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>BeginningOne
+  </a>
+  <nav id="nav" aria-label="主导航">
+   <a href="#home" aria-current="location">首页</a>
+   <a href="#projects">项目</a>
+   <a href="#notes">笔记</a>
+   <a href="#about">关于我</a>
+  </nav>
+  <div class="tools">
+   <button id="mode" aria-label="切换到星夜" hidden>
+    <svg class="icon night" aria-hidden="true"><use href="#moon"/></svg><svg class="icon day" aria-hidden="true"><use href="#light"/></svg>
+   </button>
+   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单" hidden><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="hero stage" id="home" aria-labelledby="name">
+   <div class="sky" aria-hidden="true"></div>
+   <div class="world">
+     <img class="sunlit" src="assets/day.png" fetchpriority="high" alt=""><img class="starlit" src="assets/night.png" alt="">
+     <div class="haze"></div>
+     <div class="falls" aria-hidden="true"></div>
+     <div class="steam" aria-hidden="true"><i></i><i></i></div>
+     <button class="hot pc" data-go="projects" aria-label="电脑，打开项目工作台"><em aria-hidden="true">›<b>_</b></em><span>项目工作台</span></button>
+     <button class="hot pine spot" data-go="path" aria-label="山亭，查看成长足迹"><span>成长足迹</span></button>
+     <button class="hot book spot" data-go="notes" aria-label="翻开学习笔记"><span>藏书阁</span></button>
+     <button class="hot tea spot" data-go="tea" aria-label="听风茶亭"><span>茶歇</span></button>
+     <div id="friend" data-mood="">
+       <button class="meet hot" type="button" aria-label="和小太阳朝朝打招呼" data-go="hello">
+        <div class="pal"><canvas width="330" height="330" id="orb"></canvas><span class="simple">◡</span></div>
+       </button>
+       <div class="speech" role="status" aria-live="polite"></div>
+       <div class="confetti" aria-hidden="true"></div>
+     </div>
+   </div>
+   <canvas id="weather" aria-hidden="true"></canvas>
+   <div class="shade"></div>
+   <div class="invitation">
+    <div class="greeting"><i></i>你好，我是</div>
+    <div class="name"><h1 id="name">ALAX_W</h1><button class="stamp" data-go="card" aria-label="打开个人名片"><svg class="chop" viewBox="0 0 41 74" aria-hidden="true">
+ <path d="M3 1 39 2 40 18 39 20 40 70 32 73 3 72 1 69 2 51 1 47V6Z" fill="currentColor"/>
+ <g stroke="#fff8e9" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M5 5 35 5 36 68 5 69Z" stroke-width="1.3"/>
+  <path d="M11 11 30 10 31 32 10 33ZM11 21h14M11 42v8l18-1v-8m-9-3v22M10 55l.4 7 20-1v-7" stroke-width="3"/>
+ </g>
+</svg></button></div>
+    <p>我用 Python 探索机器学习与自然语言处理。<br>这里有我的项目、实验笔记，还有一颗小太阳。</p>
+    <div class="actions">
+      <button class="enter tour" data-go="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 19V5l6-2 8 3 6-2v15l-6 2-8-3-6 2ZM8 3v15m8-12v15"/></svg>山中漫游<svg class="forward" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h25m-8-7 8 7-8 7"/></svg></button>
+      <a class="git" href="https://github.com/BeginningOne" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
     </div>
-  </header>
+   </div>
+   <div class="horizon">
+    <div class="climate">
+     <button aria-label="上一个季节" data-shift="-1">‹</button>
+     <div id="season-name" aria-live="polite">夏 · 流萤</div>
+     <button aria-label="下一个季节" data-shift="1">›</button>
+    </div>
+    <a class="scroll-down" href="#projects" aria-label="往下浏览项目"><span>向下探索</span><svg width="22" height="20" viewBox="0 0 24 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 3 7 6 7-6m-14 6 7 6 7-6"/></svg></a>
+    <button class="audio" aria-pressed="false" aria-label="山间声景" id="ambience"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>山间声景</span></button>
+   </div>
+ </section>
 
-  <main>
-    <section class="hero paper" id="home" aria-labelledby="name">
-      <div class="wrap intro">
-        <div class="intro-copy">
-          <h1 id="name">
-            <span class="hello">你好，我是
-              <svg viewBox="0 0 60 56" aria-hidden="true" class="wave" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35">
-                <g transform="rotate(-17 30 30)" stroke="#1c1b18">
-                  <path fill="#ffda37" d="M15 34 9 20c-2-5 4-7 6-3l6 10L16 9c-1-5 5-6 7-2l5 17-1-19c0-5 7-5 7 0l1 19 3-15c1-5 7-4 7 1l-3 23 6-6c5-4 9 0 6 5l-9 13c-6 8-18 9-24 1Z"/>
-                  <path d="M42 30q-11-1-12 9"/>
-                </g>
-                <path d="M4 26q0-7 4-11M2 15l3-5m45 32-5 6m11-5q-3 7-10 10"/>
-              </svg>
-            </span>
-            <span class="signature">ALAX_W<svg viewBox="0 0 475 32" aria-hidden="true" preserveAspectRatio="none">
-              <path d="M6 20Q159-2 466 8L449 22Q200 12 2 31Z" fill="var(--yellow)"/>
-              <path d="M23 27Q158 12 470 21" stroke="var(--yellow)" fill="none" stroke-linecap="round" stroke-width="4"/>
-            </svg></span>
-          </h1>
-          <p>我用 Python 探索机器学习和自然语言处理。<br>这里记录我的项目、代码实验和学习笔记。</p>
-          <div class="actions">
-            <a class="button primary" href="#projects">查看项目<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-            <a class="button" href="https://github.com/BeginningOne" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
-          </div>
-        </div>
-        <img class="desk" src="assets/portfolio/desk.svg" width="590" height="450" alt="戴着笑脸贴纸的复古电脑，旁边有一盆植物、一杯咖啡和一轮探头的小太阳">
-      </div>
-    </section>
-
-    <section class="wrap block" id="projects" aria-labelledby="projects-title">
+<section class="wrap block" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
-        <h2 id="projects-title">
-          <svg class="badge" viewBox="0 0 44 40" aria-hidden="true">
-            <path d="M3 33V7q0-3 3-3h11l5 5h15q3 0 3 3v20Z" fill="#ffda37"/>
-            <path d="M3 33 7 16q.5-2 3-2h30q3 0 2.5 3l-4 16q-.5 2-3 2H6q-3 0-3-2Z" fill="#ffda37"/>
-          </svg>精选项目
-        </h2>
+        <div class="chapter"><div class="over">Selected projects</div><h2 id="projects-title">精选项目
+        </h2></div>
         <a class="text-link" href="https://github.com/BeginningOne?tab=repositories" target="_blank" rel="noopener">全部仓库<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <div class="projects">
         <a class="project" target="_blank" rel="noopener" href="https://github.com/BeginningOne/multi-label_classification_bert_textcnn">
-          <div class="cover butter"><img width="320" height="170" src="assets/portfolio/tags.svg" alt=""></div>
+          <div class="cover butter"><div class="still"><img src="assets/covers.png" alt=""></div></div>
           <div class="card-copy">
             <h3>中文多标签分类<svg class="icon" aria-hidden="true"><use href="#external"/></svg></h3>
             <p>在 BERT 分类器上加入 TextCNN，让一句话可以同时匹配多个标签。</p>
@@ -100,7 +113,7 @@
           </div>
         </a>
         <a class="project" target="_blank" rel="noopener" href="https://github.com/BeginningOne/ML">
-          <div class="cover blue"><img width="320" height="170" src="assets/portfolio/graph.svg" alt=""></div>
+          <div class="cover blue"><div class="still"></div></div>
           <div class="card-copy">
             <h3>单变量线性回归<svg class="icon" aria-hidden="true"><use href="#external"/></svg></h3>
             <p>用 NumPy 手写梯度下降，从 15 组样本中拟合出一条直线。</p>
@@ -108,7 +121,7 @@
           </div>
         </a>
         <a class="project" target="_blank" rel="noopener" href="https://github.com/BeginningOne/BeginningOne">
-          <div class="cover lilac"><img width="320" height="170" src="assets/portfolio/site.svg" alt=""></div>
+          <div class="cover lilac"><div class="still"></div></div>
           <div class="card-copy">
             <h3>BeginningOne 个人站<svg class="icon" aria-hidden="true"><use href="#external"/></svg></h3>
             <p>用原生 HTML、CSS 和 JavaScript 搭建的个人网站，托管在 GitHub Pages。</p>
@@ -120,16 +133,22 @@
 
     <section class="wrap block" id="notes" aria-labelledby="notes-title">
       <div class="section-head">
-        <h2 id="notes-title"><svg class="badge" viewBox="0 0 44 40" aria-hidden="true">
-          <rect x="8" y="3" width="28" height="34" rx="3" fill="#ffda37"/>
-          <path d="M5 10h6M5 17h6M5 24h6M5 31h6"/>
-          <path d="M17 10h13v7H17Z" fill="#fffef7"/>
-        </svg>学习笔记</h2>
+        <div class="chapter"><div class="over">Field notes</div><h2 id="notes-title">学习笔记</h2></div>
       </div>
       <details id="labels">
         <summary><span class="number">01</span><span>一句话有多个标签，BERT 和 TextCNN 怎么分工？</span><span class="plus" aria-hidden="true"></span></summary>
         <div class="article">
           <p>“这家店的咖啡很好喝，但排队太久。” 如果只选一个标签，味道和等候时间就得舍弃一个。多标签分类允许模型同时选出「口味」和「服务效率」。</p>
+          <div class="pair" role="group" aria-label="多标签分类互动示例">
+          <p><b>试一试</b>　选中一句或多句评论。</p>
+          <div class="phrases">
+            <button data-word="口味" aria-pressed="true">咖啡很好喝</button>
+            <button data-word="服务效率" aria-pressed="false">排队太久</button>
+            <button data-word="环境" aria-pressed="false">窗边很安静</button>
+          </div>
+          <output aria-live="polite">选中的标签　口味</output>
+          <small>这里使用预设的短语和标签来演示多标签分类，页面没有运行 BERT 模型。</small>
+          </div>
           <h3>先看整句，再找短语</h3>
           <p>这个实验在 <a href="https://github.com/murray-z/multi_label_classification" target="_blank" rel="noopener">murray-z 的多标签分类项目</a>上增加了 TextCNN。中文 BERT 提供整句话的向量，也提供每个词元在上下文里的向量。TextCNN 拿到后者，用宽度为 3、4、5 的卷积核扫描序列，寻找类似“很好喝”“排队太久”的局部线索。</p>
           <h3>每个标签单独打分</h3>
@@ -164,18 +183,98 @@
 
     <section class="paper about" id="about" aria-labelledby="about-title">
       <div class="wrap about-inner">
-        <img src="assets/portfolio/sun.svg" width="122" height="122" alt="">
+        <button class="about-sun" data-go="card" aria-label="打开 ALAX_W 的个人名片"><svg class="chop" viewBox="0 0 41 74" aria-hidden="true">
+ <path d="M3 1 39 2 40 18 39 20 40 70 32 73 3 72 1 69 2 51 1 47V6Z" fill="currentColor"/>
+ <g stroke="#fff8e9" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M5 5 35 5 36 68 5 69Z" stroke-width="1.3"/>
+  <path d="M11 11 30 10 31 32 10 33ZM11 21h14M11 42v8l18-1v-8m-9-3v22M10 55l.4 7 20-1v-7" stroke-width="3"/>
+ </g>
+</svg></button>
         <div>
-          <h2 id="about-title">关于我</h2>
+          <div class="over">About me</div><h2 id="about-title">关于我</h2>
           <p>我是 ALAX_W，2021 年加入 GitHub，用户名是 <a href="https://github.com/BeginningOne" target="_blank" rel="noopener">@BeginningOne</a>。我喜欢把机器学习里的问题写成可以运行的小实验，从拟合一条直线，到让模型读懂一句中文里的多个意思。</p>
-          <p>这个站点的灵感来自我的 GitHub 头像，一颗画在方格纸上的小太阳。</p>
+          <p>小太阳叫朝朝，来自我的 GitHub 头像。它每天从云海里升起，陪我写代码。</p>
         </div>
       </div>
     </section>
   </main>
-  <footer class="wrap">
+<footer class="wrap">
     <span>© ALAX_W <span class="sep">/</span> <a href="https://github.com/BeginningOne" target="_blank" rel="noopener">GitHub</a></span>
     <a href="#home" class="text-link">回到顶部<svg class="icon up" aria-hidden="true"><use href="#down"/></svg></a>
   </footer>
+<dialog id="visit" aria-labelledby="place-title">
+ <div class="paper window">
+  <div class="window-bar">
+   <button class="back-map" data-go="map" aria-label="返回山中地图"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+   <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+   <h2 id="place-title"></h2>
+   <button class="exit" aria-label="关闭窗口" autofocus><svg class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="pages">
+   <section id="place-map" class="page map-page" data-title="山中漫游" hidden>
+    <div class="map-art">
+ <button class="pin p1" data-go="projects">项目工作台</button>
+ <button class="pin p2" data-go="notes">藏书阁</button>
+ <button class="pin p3" data-go="tea">听风茶亭</button>
+ <button class="pin p4" data-go="path">成长足迹</button>
+ <button class="pin p5" data-go="card">我的名片</button>
+ <div class="map-pal"><div class="avatar" aria-hidden="true"></div>云上书斋</div>
+</div>
+<div class="map-foot"><span id="stamp-count" aria-live="polite"></span><div class="seasons" role="group" aria-label="切换山中季节">
+      <button data-season="spring">春</button><button data-season="summer">夏</button><button data-season="autumn">秋</button><button data-season="winter">冬</button>
+    </div></div>
+   </section>
+   <section id="place-projects" class="page" data-title="项目工作台" hidden>
+     <div class="guide"><div><h3>项目与实验</h3><p>打开一个项目，动手试试，或去 GitHub 看源码。</p></div></div>
+     <div class="files">
+       <button data-file="0"><span class="still"></span>中文多标签分类</button>
+       <button data-file="1"><span class="still"></span>单变量线性回归</button>
+       <button data-file="2"><span class="still"></span>BeginningOne 个人站</button>
+     </div>
+     <div class="file-detail"><div><h3></h3><p></p></div><div class="file-links"><button class="button primary" id="launch"></button><a class="text-link" target="_blank" rel="noopener">查看源码 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div></div>
+   </section>
+   <section id="place-notes" class="page notebook" data-title="藏书阁 · 学习笔记" hidden>
+    <div class="guide"><div><h3>翻开哪一页？</h3><p>两篇笔记里各藏了一个小实验。</p></div></div>
+    <button class="entry" data-read="labels"><b>01</b><span>一句话可以有几个标签？<small>拆开一句话，试试多标签分类</small></span><span>↗</span></button>
+    <button class="entry" data-read="regression"><b>02</b><span>一条直线是怎么学出来的？<small>拖动滑块，看梯度下降的过程</small></span><span>↗</span></button>
+   </section>
+   <section id="place-tea" class="page tea-page" data-title="听风茶亭" hidden>
+     <div class="tea-sky"><div class="tea-pal"><div class="avatar"></div></div></div>
+<h3>喝口茶，弹一段自己的旋律。</h3>
+    <p>轻点下方的风铃，或用键盘上的 1 到 5。</p>
+    <div class="chimes" role="group" aria-label="五声音阶">
+      <button data-note="0">宫<small>1</small></button><button data-note="1">商<small>2</small></button><button data-note="2">角<small>3</small></button><button data-note="3">徵<small>4</small></button><button data-note="4">羽<small>5</small></button>
+    </div>
+    <button class="button primary" id="listen">听一曲山风</button><p id="sound-tip" role="status"></p>
+   </section>
+   <section id="place-path" class="page" data-title="浮亭 · 成长足迹" hidden>
+    <div class="guide"><div><h3>我在 GitHub 上的脚印</h3><p>从机器学习实验，到这间云上的书斋。</p></div></div>
+    <ol class="trail">
+     <li><strong>2021 年 · 加入 GitHub</strong><p>在这里，我的名字叫 BeginningOne。</p><a class="text-link" href="https://github.com/BeginningOne" target="_blank" rel="noopener">打开 GitHub 主页 ↗</a></li>
+     <li><strong>机器学习 · 拟合一条直线</strong><p>用 NumPy 手写梯度下降，把训练过程画出来。</p><button class="text-link" data-read="regression">看看这 15 组样本 ↗</button></li>
+     <li><strong>自然语言处理 · 读懂一句话</strong><p>把 BERT 和 TextCNN 放在一起，找出一句话里的多个主题。</p><button class="text-link" data-read="labels">翻开实验笔记 ↗</button></li>
+     <li><strong>现在 · 搭建云上书斋</strong><p>把代码、笔记和小太阳放在一起。这里还会慢慢长大。</p><button class="text-link" data-go="map">回到山间 ↗</button></li>
+    </ol>
+   </section>
+   <section id="place-card" class="page contact" data-title="个人名片" hidden>
+    <div class="postcard">
+     <div class="stamp-edge"><svg class="chop" viewBox="0 0 41 74" aria-hidden="true">
+ <path d="M3 1 39 2 40 18 39 20 40 70 32 73 3 72 1 69 2 51 1 47V6Z" fill="currentColor"/>
+ <g stroke="#fff8e9" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M5 5 35 5 36 68 5 69Z" stroke-width="1.3"/>
+  <path d="M11 11 30 10 31 32 10 33ZM11 21h14M11 42v8l18-1v-8m-9-3v22M10 55l.4 7 20-1v-7" stroke-width="3"/>
+ </g>
+</svg></div>
+     <div><h3>ALAX_W</h3><p>@BeginningOne</p><p>Python · 机器学习 · 自然语言处理</p></div>
+    </div>
+    <p>在 GitHub 上可以找到我的项目和代码。欢迎到仓库的 Issues 里和我交流。</p>
+    <div class="card-links"><a class="button primary" target="_blank" rel="noopener" href="https://github.com/BeginningOne">GitHub 主页 ↗</a><button id="copy" class="button">复制主页链接</button></div>
+    <p class="copy-msg" role="status"></p>
+   </section>
+  </div>
+ </div>
+</dialog>
+
+<script src="assets/dawn.js"></script>
 </body>
 </html>
